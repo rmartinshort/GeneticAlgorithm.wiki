@@ -10,37 +10,37 @@ be a vector (typically) or a matrix. X and Y have the same number of rows. We al
 Here is an example of the code in action (assumes all the Sklearn libraries have been properly imported) 
 
 
-`from GeneticAlgorithm import GeneticAlgorithm`
+`from GeneticAlgorithm import GeneticAlgorithm`  
 
-`Y = feature_df['activityID']`
-`X = feature_df.drop(['activityID','subjectID'],axis=1)`
+`Y = feature_df['activityID']`  
+`X = feature_df.drop(['activityID','subjectID'],axis=1)`  
 
-`sc = StandardScaler()`
-`X_scaled = pd.DataFrame(sc.fit_transform(X),columns=X.columns)`
-`le = LabelEncoder()`
-`labels = le.fit_transform(Y)`
+`sc = StandardScaler()`  
+`X_scaled = pd.DataFrame(sc.fit_transform(X),columns=X.columns)`  
+`le = LabelEncoder()`  
+`labels = le.fit_transform(Y)`  
 
-`model = SVC()`
+`model = SVC()`  
 
-`parameters = {`
-    `'classify__C': (1,10,50,80,100,150),`
-    `'classify__degree': (1,3,4),`
-    `'classify__kernel':("poly","rbf","sigmoid"),`
-`}`  
+`parameters = {`  
+    `'classify__C': (1,10,50,80,100,150),`  
+    `'classify__degree': (1,3,4),`  
+    `'classify__kernel':("poly","rbf","sigmoid"),`  
+`}`    
 
 Test all these parameters using a grid search, to give a 'best_classifier', which is just the SCV object with optimal
-hyperparameters.
+hyperparameters.  
 
-`GA = Run_GA(X_scaled,labels,best_classifier)` 
+`GA = Run_GA(X_scaled,labels,best_classifier)`   
 
-plot the results 
+plot the results   
 
-`fig = plt.figure(figsize=(8,6))`
-`ax = fig.add_subplot(111)`
-`ax.plot(GA.fitness_evolution)`
-`ax.set_xlabel('GA Iteration')`
-`ax.set_ylabel('Test score')`
-`plt.grid()`
+`fig = plt.figure(figsize=(8,6))`  
+`ax = fig.add_subplot(111)`  
+`ax.plot(GA.fitness_evolution)`  
+`ax.set_xlabel('GA Iteration')`  
+`ax.set_ylabel('Test score')`  
+`plt.grid()`  
 
 
 
