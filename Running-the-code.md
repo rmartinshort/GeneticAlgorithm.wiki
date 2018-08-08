@@ -31,7 +31,8 @@ Here is an example of the code in action (assumes all the Sklearn libraries have
 Test all these parameters using a grid search, to give a 'best_classifier', which is just the SCV object with optimal
 hyperparameters.  
 
-`GA = Run_GA(X_scaled,labels,best_classifier)`   
+`GA = GeneticAlgorithm(X_scaled,labels,best_classifier,Niter=100 ,njobs=4)`  
+`GA.fit()`  
 
 plot the results   
 
